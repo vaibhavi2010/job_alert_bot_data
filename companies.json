@@ -12,7 +12,7 @@
       "enabled": true,
       "connector": "amazon",
       "query": "data",
-      "category": "business-intelligence-data-engineering",
+      "category": ["business-intelligence", "data-science", "database-administration"],
       "discord_channel_id": null
     },
     {
