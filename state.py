@@ -34,7 +34,14 @@ def _request_with_retry(method: str, **kwargs) -> requests.Response:
 def load_state() -> dict:
     r = _request_with_retry("GET")
     r.raise_for_status()
-    content = r.json()["files"][STATE_FILENAME]["content"]
+    file = r.json()["files"][STATE_FILENAME]
+    content = file["content"]
+    # The Gist API cuts off large files inline and sets "truncated"; the full
+    # file is only available from raw_url.
+    if file.get("truncated"):
+        raw = requests.get(file["raw_url"], timeout=30)
+        raw.raise_for_status()
+        content = raw.content.decode("utf-8")
     return json.loads(content)
 
 
