@@ -55,13 +55,18 @@ def _normalize_posted_on(posted_on: str | None) -> str | None:
     return None
 
 
+def _host(tenant: str, dc: str) -> str:
+    # Some tenants (NXP) are served without a data-center label; use dc "".
+    return ".".join(p for p in (tenant, dc, "myworkdayjobs.com") if p)
+
+
 def normalize(raw: dict, tenant: str, dc: str, site: str, company_name: str) -> Job:
     external_path = raw["externalPath"]
     return Job(
         job_id=_job_id(tenant, external_path),
         title=raw["title"],
         company=company_name,
-        url=f"https://{tenant}.{dc}.myworkdayjobs.com/{site}{external_path}",
+        url=f"https://{_host(tenant, dc)}/{site}{external_path}",
         location=raw.get("locationsText"),
         posted_date=_normalize_posted_on(raw.get("postedOn")),
     )
@@ -93,7 +98,7 @@ def fetch(params: dict) -> list[Job]:
     site = params["site"]
     company_name = params.get("name", tenant)
     query = params.get("query", "data")
-    url = f"https://{tenant}.{dc}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs"
+    url = f"https://{_host(tenant, dc)}/wday/cxs/{tenant}/{site}/jobs"
 
     jobs = []
     offset = 0

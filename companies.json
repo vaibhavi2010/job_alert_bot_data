@@ -386,7 +386,7 @@
       "enabled": true,
       "connector": "workday",
       "tenant": "comcast",
-      "dc": "wd5",
+      "dc": "wd115",
       "site": "Comcast_Careers",
       "query": "data",
       "discord_channel_id": null
@@ -516,9 +516,11 @@
     {
       "name": "Postman",
       "enabled": true,
-      "ats": "greenhouse",
-      "slug": "postman",
-      "connector": "greenhouse",
+      "connector": "workday",
+      "tenant": "postman",
+      "dc": "wd108",
+      "site": "careers",
+      "query": "data",
       "discord_channel_id": null
     },
     {
@@ -652,9 +654,9 @@
     {
       "name": "Marqeta",
       "enabled": true,
-      "ats": "greenhouse",
-      "slug": "marqeta",
-      "connector": "greenhouse",
+      "ats": "ashby",
+      "slug": "marqeta-inc",
+      "connector": "ashby",
       "discord_channel_id": null
     },
     {
@@ -739,7 +741,7 @@
     },
     {
       "name": "Cursor",
-      "enabled": true,
+      "enabled": false,
       "ats": "ashby",
       "slug": "cursor",
       "connector": "ashby",
@@ -906,7 +908,7 @@
       "enabled": true,
       "connector": "workday",
       "tenant": "nxp",
-      "dc": "wd3",
+      "dc": "",
       "site": "careers",
       "query": "data",
       "discord_channel_id": null
