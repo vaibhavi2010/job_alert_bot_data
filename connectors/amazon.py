@@ -1,6 +1,6 @@
 # Endpoint: https://www.amazon.jobs/en/search.json
 # Public, unauthenticated, documented-by-behavior search API used by the
-# amazon.jobs site itself. result_limit=100 returns all hits in one request.
+# amazon.jobs site itself. result_limit=100 caps one request, so sort=recent keeps the newest postings.
 # Verified live (2026-07): fields id_icims, job_path, title, normalized_location,
 # posted_date all present and stable.
 from datetime import datetime, timezone
@@ -45,7 +45,7 @@ def normalize(raw: dict) -> Job:
 
 def fetch(params: dict) -> list[Job]:
     query = params.get("query", "data")
-    category = params.get("category", "business-intelligence-data-engineering")
+    category = params.get("category", ["business-intelligence", "data-science", "database-administration"])
     r = requests.get(
         SEARCH_URL,
         params={
@@ -53,6 +53,7 @@ def fetch(params: dict) -> list[Job]:
             "normalized_country_code[]": "USA",
             "category[]": category,
             "result_limit": 100,
+            "sort": "recent",
         },
         headers=HEADERS,
         timeout=15,
